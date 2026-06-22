@@ -104,7 +104,7 @@ public:
   T grain_diameter = 1e-3;
   T I_ref = 0.279;
   T mu_1 = std::tan(20.9*M_PI/180.0);
-  T mu_2 = std::tan(32.8*M_PI/180.0);;
+  T mu_2 = std::tan(32.8*M_PI/180.0);
 
   // Prefactor for q in plasticity models
   T q_prefac  = 1.0 / std::sqrt(2.0); // q = factor * ||dev(tau)||
@@ -113,6 +113,9 @@ public:
   std::vector<std::unique_ptr<ObjectPlate>> plates;
   std::vector<std::unique_ptr<ObjectGeneral>> objects;
 
+  // Sampling index to account for multiple objects or boxes
+  std::vector<int> sampling_start_idx;
+  
   // Functions
   void initialize(bool save = true, std::string dir = "output/", std::string name = "dummy");
   void simulate();
@@ -121,6 +124,7 @@ public:
   void saveAvgData();
   void computeAvgData(TM& volavg_cauchy, TM& volavg_kirchh, T& Javg);
   void saveParticleData(std::string extra = "");
+  void saveForces();
   void saveGridData(std::string extra = "");
   void createDirectory();
   void advanceStep();
@@ -140,7 +144,7 @@ public:
   void PBCDelParticles();
   void plasticity(unsigned int p, unsigned int & plastic_count, TM & Fe_trial);
   void moveObjects();
-  void boundaryCollision(int index, TV Xi, TV& vi);
+  void boundaryCollision(T mi, int index, TV Xi, TV& vi);
   void overwriteGridVelocity(TV Xi, TV& vi);
   void checkMomentumConservation();
   void checkMassConservation();
